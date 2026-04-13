@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empalme | Catálogo de Autos</title>
+  <meta name="description" content="Empalme - Catálogo moderno de autos con filtros por precio, etiquetas, detalles y comentarios." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --bg-soft:#121a2b;
+      --card:#172133;
+      --card-2:#1c2940;
+      --line:#2c3b57;
+      --text:#eef4ff;
+      --muted:#a9b8d0;
+      --primary:#3b82f6;
+      --primary-2:#2563eb;
+      --accent:#22c55e;
+      --danger:#ef4444;
+      --warning:#f59e0b;
+      --radius:20px;
+      --shadow:0 18px 40px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(59,130,246,.12), transparent 28%),
+        radial-gradient(circle at top right, rgba(34,197,94,.10), transparent 22%),
+        linear-gradient(180deg, #0a0f1b, #0d1524 55%, #0b1220);
+      color:var(--text);
+      line-height:1.5;
+    }
+
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+
+    .container{
+      width:min(1280px, 92%);
+      margin:0 auto;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter: blur(12px);
+      background: rgba(10,15,27,.72);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+
+    .nav{
+      min-height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      font-weight:800;
+      font-size:1.2rem;
+    }
+
+    .brand-logo{
+      width:46px;
+      height:46px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg, var(--primary), var(--accent));
+      color:white;
+      box-shadow:0 10px 24px rgba(59,130,246,.3);
+      font-size:1.1rem;
+      font-weight:900;
+    }
+
+    .brand small{
+      display:block;
+      color:var(--muted);
+      font-size:.82rem;
+      font-weight:600;
+      margin-top:2px;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      color:var(--muted);
+      font-weight:700;
+    }
+
+    .nav-links a:hover{color:white}
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:13px 18px;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-weight:800;
+      transition:.22s ease;
+    }
+
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      color:white;
+      box-shadow:0 12px 24px rgba(37,99,235,.28);
+    }
+
+    .btn-secondary{
+      background:#1a2640;
+      color:white;
+      border:1px solid var(--line);
+    }
+
+    .btn-danger{
+      background:var(--danger);
+      color:white;
+    }
+
+    .hero{
+      padding:72px 0 38px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:28px;
+      align-items:center;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(59,130,246,.14);
+      border:1px solid rgba(59,130,246,.25);
+      color:#cfe0ff;
+      font-weight:800;
+      font-size:.9rem;
+      margin-bottom:16px;
+    }
+
+    .hero h1{
+      font-size:clamp(2.3rem, 4vw, 4.4rem);
+      line-height:1.02;
+      margin-bottom:14px;
+      letter-spacing:-.03em;
+    }
+
+    .hero p{
+      color:var(--muted);
+      font-size:1.04rem;
+      max-width:640px;
+      margin-bottom:24px;
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+    }
+
+    .hero-panel{
+      background:linear-gradient(180deg, rgba(23,33,51,.95), rgba(14,21,36,.95));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:28px;
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+
+    .hero-stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:18px;
+    }
+
+    .stat{
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.07);
+      border-radius:18px;
+      padding:18px;
+      text-align:center;
+    }
+
+    .stat strong{
+      display:block;
+      font-size:1.4rem;
+      margin-bottom:4px;
+    }
+
+    .stat span{
+      color:var(--muted);
+      font-size:.92rem;
+    }
+
+    .section{
+      padding:34px 0 56px;
+    }
+
+    .section-title{
+      margin-bottom:20px;
+    }
+
+    .section-title h2{
+      font-size:clamp(1.6rem, 3vw, 2.4rem);
+      margin-bottom:8px;
+    }
+
+    .section-title p{
+      color:var(--muted);
+      max-width:800px;
+    }
+
+    .panel{
+      background:linear-gradient(180deg, rgba(23,33,51,.95), rgba(14,21,36,.96));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:24px;
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:22px;
+    }
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+    }
+
+    .form-group{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .form-group.full{
+      grid-column:1 / -1;
+    }
+
+    label{
+      color:#dce8ff;
+      font-size:.94rem;
+      font-weight:700;
+    }
+
+    input, textarea, select{
+      width:100%;
+      padding:13px 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:#0e1728;
+      color:white;
+      outline:none;
+      font-size:.98rem;
+    }
+
+    textarea{
+      min-height:110px;
+      resize:vertical;
+    }
+
+    input::placeholder,
+    textarea::placeholder{
+      color:#7f90ac;
+    }
+
+    .helper{
+      color:var(--muted);
+      font-size:.85rem;
+      margin-top:4px;
+    }
+
+    .toolbar{
+      display:grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap:14px;
+      align-items:end;
+      margin-bottom:22px;
+    }
+
+    .catalog-meta{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+      margin-bottom:18px;
+      color:var(--muted);
+      flex-wrap:wrap;
+    }
+
+    .catalog{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:20px;
+    }
+
+    .car-card{
+      background:linear-gradient(180deg, rgba(23,33,51,.98), rgba(14,21,36,.98));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:.22s ease;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .car-card:hover{
+      transform:translateY(-6px);
+    }
+
+    .car-image{
+      position:relative;
+      height:220px;
+      background:#0f1a2f;
+      overflow:hidden;
+    }
+
+    .car-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .price-badge{
+      position:absolute;
+      top:14px;
+      right:14px;
+      background:rgba(11,18,32,.82);
+      border:1px solid rgba(255,255,255,.12);
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:900;
+      color:#fff;
+      backdrop-filter: blur(10px);
+    }
+
+    .car-body{
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      flex:1;
+    }
+
+    .car-top{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:flex-start;
+    }
+
+    .car-title{
+      font-size:1.18rem;
+      font-weight:800;
+    }
+
+    .car-subtitle{
+      color:var(--muted);
+      font-size:.92rem;
+      margin-top:4px;
+    }
+
+    .tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .tag{
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(59,130,246,.12);
+      color:#d5e5ff;
+      border:1px solid rgba(59,130,246,.18);
+      font-size:.82rem;
+      font-weight:800;
+    }
+
+    .car-desc{
+      color:var(--muted);
+      font-size:.95rem;
+      display:-webkit-box;
+      -webkit-line-clamp:3;
+      -webkit-box-orient:vertical;
+      overflow:hidden;
+    }
+
+    .car-actions{
+      display:flex;
+      gap:10px;
+      margin-top:auto;
+    }
+
+    .empty{
+      grid-column:1 / -1;
+      text-align:center;
+      padding:40px 20px;
+      color:var(--muted);
+      background:rgba(255,255,255,.03);
+      border:1px dashed rgba(255,255,255,.12);
+      border-radius:20px;
+    }
+
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(3,8,18,.72);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      z-index:2000;
+    }
+
+    .modal.active{display:flex}
+
+    .modal-content{
+      width:min(1100px, 100%);
+      max-height:92vh;
+      overflow:auto;
+      background:linear-gradient(180deg, #121b2c, #0d1524);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:26px;
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+
+    .modal-close{
+      float:right;
+      background:transparent;
+      color:white;
+      border:1px solid rgba(255,255,255,.12);
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      cursor:pointer;
+      font-size:1.15rem;
+    }
+
+    .modal-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:22px;
+      margin-top:14px;
+    }
+
+    .modal-image{
+      border-radius:22px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.08);
+      background:#0f1a2f;
+      min-height:320px;
+    }
+
+    .modal-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .details-list{
+      display:grid;
+      gap:12px;
+      margin:16px 0;
+    }
+
+    .details-item{
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.07);
+      border-radius:16px;
+      padding:12px 14px;
+      color:#dbe8ff;
+    }
+
+    .comment-box{
+      margin-top:18px;
+      padding-top:18px;
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+
+    .comment-list{
+      display:grid;
+      gap:12px;
+      margin-top:14px;
+    }
+
+    .comment{
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.07);
+      border-radius:16px;
+      padding:12px 14px;
+    }
+
+    .comment small{
+      display:block;
+      color:var(--muted);
+      margin-top:6px;
+    }
+
+    footer{
+      padding:30px 0 50px;
+      color:var(--muted);
+      text-align:center;
+    }
+
+    @media (max-width: 1100px){
+      .toolbar{grid-template-columns:1fr 1fr}
+      .catalog{grid-template-columns:repeat(2, 1fr)}
+      .hero-grid,.grid-2,.modal-grid{grid-template-columns:1fr}
+    }
+
+    @media (max-width: 720px){
+      .catalog{grid-template-columns:1fr}
+      .form-grid,.toolbar,.hero-stats{grid-template-columns:1fr}
+      .nav-links{display:none}
+      .hero{padding-top:48px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="brand">
+        <div class="brand-logo">E</div>
+        <div>
+          Empalme
+          <small>Catálogo inteligente de autos</small>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#agregar">Agregar auto</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#filtros">Filtros</a>
+        <a href="#catalogo" class="btn btn-primary">Ver autos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">Inventario moderno · filtrable</div>
+          <h1>Empalme, un catálogo de carros que sí ayuda a vender.</h1>
+          <p>
+            Aquí puedes registrar vehículos con descripción, detalles, precio, etiquetas, comentarios
+            y filtros avanzados por texto, categoría y rango de precio. O sea, ya se ve como negocio serio y no como lista glorificada de Facebook.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn btn-primary">Explorar catálogo</a>
+            <a href="#agregar" class="btn btn-secondary">Agregar vehículo</a>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <h3 style="margin-bottom:8px;font-size:1.4rem;">¿Qué incluye esta versión?</h3>
+          <p style="color:var(--muted);margin-bottom:8px;">
+            Gestión local de autos con filtros por precio y etiquetas, comentarios por unidad y vista detallada.
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong id="statCars">0</strong>
+              <span>Vehículos</span>
+            </div>
+            <div class="stat">
+              <strong id="statTags">0</strong>
+              <span>Etiquetas</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>Personalizable</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="agregar">
+      <div class="container">
+        <div class="section-title">
+          <h2>Agregar un carro al catálogo</h2>
+          <p>
+            Llena los datos del vehículo. Las etiquetas van separadas por coma, por ejemplo:
+            <strong>sedan, automatico, financiable, seminuevo</strong>.
+          </p>
+        </div>
+
+        <div class="panel">
+          <form id="carForm" class="form-grid">
+            <div class="form-group">
+              <label for="title">Nombre del carro</label>
+              <input id="title" type="text" placeholder="Ej. Honda Civic Touring 2022" required />
+            </div>
+
+            <div class="form-group">
+              <label for="brand">Marca</label>
+              <input id="brand" type="text" placeholder="Ej. Honda" required />
+            </div>
+
+            <div class="form-group">
+              <label for="year">Año</label>
+              <input id="year" type="number" placeholder="Ej. 2022" required />
+            </div>
+
+            <div class="form-group">
+              <label for="km">Kilometraje</label>
+              <input id="km" type="number" placeholder="Ej. 45000" required />
+            </div>
+
+            <div class="form-group">
+              <label for="price">Precio</label>
+              <input id="price" type="number" placeholder="Ej. 385000" required />
+            </div>
+
+            <div class="form-group">
+              <label for="image">URL de imagen</label>
+              <input id="image" type="url" placeholder="https://..." />
+            </div>
+
+            <div class="form-group full">
+              <label for="description">Descripción</label>
+              <textarea id="description" placeholder="Describe el vehículo, su estado, uso, ventajas, historial, etc." required></textarea>
+            </div>
+
+            <div class="form-group full">
+              <label for="details">Detalles</label>
+              <textarea id="details" placeholder="Ej. Motor 2.0 turbo, transmisión automática, quemacocos, pantalla, cámara, servicios al día..."></textarea>
+              <div class="helper">Separa los detalles por coma para mostrarlos como lista.</div>
+            </div>
+
+            <div class="form-group full">
+              <label for="tags">Etiquetas</label>
+              <input id="tags" type="text" placeholder="sedan, automatico, seminuevo, financiable, familiar" />
+            </div>
+
+            <div class="form-group full" style="display:flex;flex-direction:row;gap:12px;flex-wrap:wrap;margin-top:8px;">
+              <button type="submit" class="btn btn-primary">Guardar carro</button>
+              <button type="button" class="btn btn-secondary" id="resetDemo">Restaurar catálogo demo</button>
+              <button type="button" class="btn btn-danger" id="clearAll">Borrar todo</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="filtros">
+      <div class="container">
+        <div class="section-title">
+          <h2>Filtros del catálogo</h2>
+          <p>
+            Puedes buscar por nombre, marca o descripción, filtrar por precio y por etiqueta, y ordenar por precio o año.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="toolbar">
+            <div class="form-group">
+              <label for="searchInput">Buscar</label>
+              <input id="searchInput" type="text" placeholder="Buscar por nombre, marca o descripción..." />
+            </div>
+
+            <div class="form-group">
+              <label for="minPrice">Precio mínimo</label>
+              <input id="minPrice" type="number" placeholder="0" />
+            </div>
+
+            <div class="form-group">
+              <label for="maxPrice">Precio máximo</label>
+              <input id="maxPrice" type="number" placeholder="9999999" />
+            </div>
+
+            <div class="form-group">
+              <label for="tagFilter">Etiqueta</label>
+              <select id="tagFilter">
+                <option value="">Todas</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="sortBy">Ordenar por</label>
+              <select id="sortBy">
+                <option value="newest">Más nuevos</option>
+                <option value="priceAsc">Precio: menor a mayor</option>
+                <option value="priceDesc">Precio: mayor a menor</option>
+                <option value="yearDesc">Año: más reciente</option>
+                <option value="yearAsc">Año: más antiguo</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalogo">
+      <div class="container">
+        <div class="section-title">
+          <h2>Catálogo de vehículos</h2>
+          <p>
+            Cada tarjeta muestra precio, descripción breve, etiquetas y acceso a detalles completos y comentarios.
+          </p>
+        </div>
+
+        <div class="catalog-meta">
+          <div id="resultsInfo">Mostrando 0 vehículos</div>
+          <div>Los comentarios se guardan en este navegador.</div>
+        </div>
+
+        <div id="catalog" class="catalog"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="carModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p><strong>Empalme</strong> · Catálogo de autos con filtros, etiquetas, comentarios y precio.</p>
+      <p style="margin-top:8px;">Luego se puede escalar a base de datos, panel admin, login, favoritos y WhatsApp por unidad. Ahí ya empieza a cobrar sabroso.</p>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "empalme_cars_v1";
+    const COMMENTS_KEY = "empalme_comments_v1";
+
+    const demoCars = [
+      {
+        id: crypto.randomUUID(),
+        title: "Honda Civic Touring 2022",
+        brand: "Honda",
+        year: 2022,
+        km: 43000,
+        price: 385000,
+        image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80",
+        description: "Sedán seminuevo en excelente estado, ideal para uso diario. Manejo cómodo, buen consumo y equipamiento completo para ciudad o carretera.",
+        details: ["Motor 1.5 Turbo", "Transmisión CVT", "Pantalla táctil", "Cámara de reversa", "Asientos en piel", "Servicios al día"],
+        tags: ["sedan", "automatico", "seminuevo", "familiar", "financiable"]
+      },
+      {
+        id: crypto.randomUUID(),
+        title: "Toyota RAV4 XLE 2021",
+        brand: "Toyota",
+        year: 2021,
+        km: 51000,
+        price: 468000,
+        image: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80",
+        description: "SUV amplia, confiable y muy buscada. Perfecta para familia o viajes largos. Excelente equilibrio entre espacio, seguridad y valor de reventa.",
+        details: ["Motor 2.5", "Automática", "Control crucero", "Bolsas de aire", "Pantalla central", "Rines de aluminio"],
+        tags: ["suv", "automatico", "familiar", "seguro", "toyota"]
+      },
+      {
+        id: crypto.randomUUID(),
+        title: "Mazda 3 HB Signature 2023",
+        brand: "Mazda",
+        year: 2023,
+        km: 18000,
+        price: 429000,
+        image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80",
+        description: "Hatchback con diseño premium, excelente manejo y acabados de nivel superior. Muy buena opción para quien quiere algo más fino sin irse al lujo total.",
+        details: ["Motor 2.5", "Automática", "Quemacocos", "Interior premium", "Sensores de estacionamiento", "Apple CarPlay"],
+        tags: ["hatchback", "premium", "automatico", "deportivo", "seminuevo"]
+      },
+      {
+        id: crypto.randomUUID(),
+        title: "Ford Ranger XLT 2020",
+        brand: "Ford",
+        year: 2020,
+        km: 79000,
+        price: 515000,
+        image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80",
+        description: "Pickup robusta y lista para trabajo o uso mixto. Excelente capacidad de carga, presencia fuerte y muy buena respuesta en trayecto largo.",
+        details: ["Motor diésel", "4x4", "Caja automática", "Pantalla", "Cámara trasera", "Control de descenso"],
+        tags: ["pickup", "4x4", "trabajo", "ford", "utilitaria"]
+      }
+    ];
+
+    let cars = loadCars();
+    let comments = loadComments();
+    let currentCarId = null;
+
+    const catalog = document.getElementById("catalog");
+    const resultsInfo = document.getElementById("resultsInfo");
+    const statCars = document.getElementById("statCars");
+    const statTags = document.getElementById("statTags");
+    const tagFilter = document.getElementById("tagFilter");
+    const carForm = document.getElementById("carForm");
+
+    const searchInput = document.getElementById("searchInput");
+    const minPrice = document.getElementById("minPrice");
+    const maxPrice = document.getElementById("maxPrice");
+    const sortBy = document.getElementById("sortBy");
+
+    const carModal = document.getElementById("carModal");
+    const modalBody = document.getElementById("modalBody");
+    const closeModal = document.getElementById("closeModal");
+
+    function loadCars(){
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved ? JSON.parse(saved) : demoCars;
+    }
+
+    function saveCars(){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cars));
+    }
+
+    function loadComments(){
+      const saved = localStorage.getItem(COMMENTS_KEY);
+      return saved ? JSON.parse(saved) : {};
+    }
+
+    function saveComments(){
+      localStorage.setItem(COMMENTS_KEY, JSON.stringify(comments));
+    }
+
+    function formatPrice(value){
+      return new Intl.NumberFormat("es-MX", {
+        style: "currency",
+        currency: "MXN",
+        maximumFractionDigits: 0
+      }).format(value);
+    }
+
+    function escapeHtml(text){
+      return String(text)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function getAllTags(){
+      const set = new Set();
+      cars.forEach(car => (car.tags || []).forEach(tag => set.add(tag.trim().toLowerCase())));
+      return Array.from(set).sort((a,b) => a.localeCompare(b));
+    }
+
+    function updateStats(){
+      statCars.textContent = cars.length;
+      statTags.textContent = getAllTags().length;
+    }
+
+    function populateTagFilter(){
+      const selected = tagFilter.value;
+      const tags = getAllTags();
+
+      tagFilter.innerHTML = `<option value="">Todas</option>`;
+      tags.forEach(tag => {
+        const option = document.createElement("option");
+        option.value = tag;
+        option.textContent = tag;
+        tagFilter.appendChild(option);
+      });
+
+      tagFilter.value = tags.includes(selected) ? selected : "";
+    }
+
+    function getFilteredCars(){
+      const query = searchInput.value.trim().toLowerCase();
+      const min = Number(minPrice.value) || 0;
+      const max = Number(maxPrice.value) || Number.MAX_SAFE_INTEGER;
+      const tag = tagFilter.value.trim().toLowerCase();
+      const sort = sortBy.value;
+
+      let filtered = cars.filter(car => {
+        const haystack = [
+          car.title,
+          car.brand,
+          car.description,
+          ...(car.tags || []),
+          ...(car.details || [])
+        ].join(" ").toLowerCase();
+
+        const matchesQuery = !query || haystack.includes(query);
+        const matchesPrice = car.price >= min && car.price <= max;
+        const matchesTag = !tag || (car.tags || []).map(t => t.toLowerCase()).includes(tag);
+
+        return matchesQuery && matchesPrice && matchesTag;
+      });
+
+      switch(sort){
+        case "priceAsc":
+          filtered.sort((a,b) => a.price - b.price);
+          break;
+        case "priceDesc":
+          filtered.sort((a,b) => b.price - a.price);
+          break;
+        case "yearDesc":
+        case "newest":
+          filtered.sort((a,b) => b.year - a.year);
+          break;
+        case "yearAsc":
+          filtered.sort((a,b) => a.year - b.year);
+          break;
+      }
+
+      return filtered;
+    }
+
+    function renderCatalog(){
+      const filtered = getFilteredCars();
+      resultsInfo.textContent = `Mostrando ${filtered.length} vehículo${filtered.length === 1 ? "" : "s"}`;
+
+      if(!filtered.length){
+        catalog.innerHTML = `<div class="empty">No se encontraron vehículos con esos filtros. Ajusta la búsqueda y deja de pelearte con el catálogo.</div>`;
+        return;
+      }
+
+      catalog.innerHTML = filtered.map(car => `
+        <article class="car-card">
+          <div class="car-image">
+            <img src="${escapeHtml(car.image || fallbackImage(car.title))}" alt="${escapeHtml(car.title)}" onerror="this.src='${fallbackImage(car.title)}'">
+            <div class="price-badge">${formatPrice(car.price)}</div>
+          </div>
+
+          <div class="car-body">
+            <div class="car-top">
+              <div>
+                <div class="car-title">${escapeHtml(car.title)}</div>
+                <div class="car-subtitle">${escapeHtml(car.brand)} · ${car.year} · ${new Intl.NumberFormat('es-MX').format(car.km)} km</div>
+              </div>
+            </div>
+
+            <div class="tags">
+              ${(car.tags || []).map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}
+            </div>
+
+            <p class="car-desc">${escapeHtml(car.description)}</p>
+
+            <div class="car-actions">
+              <button class="btn btn-primary" onclick="openCarDetail('${car.id}')">Ver detalles</button>
+              <button class="btn btn-secondary" onclick="deleteCar('${car.id}')">Eliminar</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function fallbackImage(text){
+      return `https://placehold.co/1200x800/0f1a2f/eef4ff?text=${encodeURIComponent(text)}`;
+    }
+
+    window.openCarDetail = function(carId){
+      currentCarId = carId;
+      const car = cars.find(c => c.id === carId);
+      if(!car) return;
+
+      const carComments = comments[carId] || [];
+
+      modalBody.innerHTML = `
+        <div>
+          <h2 style="font-size:2rem;margin-bottom:6px;">${escapeHtml(car.title)}</h2>
+          <div style="color:var(--muted);margin-bottom:12px;">${escapeHtml(car.brand)} · ${car.year} · ${new Intl.NumberFormat('es-MX').format(car.km)} km</div>
+          <div class="tags" style="margin-bottom:10px;">
+            ${(car.tags || []).map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}
+          </div>
+        </div>
+
+        <div class="modal-grid">
+          <div class="modal-image">
+            <img src="${escapeHtml(car.image || fallbackImage(car.title))}" alt="${escapeHtml(car.title)}" onerror="this.src='${fallbackImage(car.title)}'">
+          </div>
+
+          <div>
+            <div style="font-size:1.8rem;font-weight:900;color:#fff;margin-bottom:14px;">${formatPrice(car.price)}</div>
+            <p style="color:var(--muted);margin-bottom:14px;">${escapeHtml(car.description)}</p>
+
+            <div class="details-list">
+              ${(car.details || []).map(item => `<div class="details-item">${escapeHtml(item)}</div>`).join("")}
+            </div>
+
+            <div class="comment-box">
+              <h3 style="margin-bottom:10px;">Comentarios</h3>
+              <form id="commentForm">
+                <div class="form-group">
+                  <label for="commentInput">Agregar comentario</label>
+                  <textarea id="commentInput" placeholder="Escribe aquí una observación del vehículo, estado, trato, condición, etc." required></textarea>
+                </div>
+                <div style="margin-top:12px;">
+                  <button type="submit" class="btn btn-primary">Guardar comentario</button>
+                </div>
+              </form>
+
+              <div class="comment-list" id="commentList">
+                ${carComments.length
+                  ? carComments.map(c => `
+                      <div class="comment">
+                        <div>${escapeHtml(c.text)}</div>
+                        <small>${escapeHtml(c.date)}</small>
+                      </div>
+                    `).join("")
+                  : `<div class="comment">Todavía no hay comentarios para este carro.</div>`
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const commentForm = document.getElementById("commentForm");
+      commentForm.addEventListener("submit", function(e){
+        e.preventDefault();
+        const input = document.getElementById("commentInput");
+        const value = input.value.trim();
+        if(!value) return;
+
+        if(!comments[carId]) comments[carId] = [];
+        comments[carId].unshift({
+          text: value,
+          date: new Date().toLocaleString("es-MX")
+        });
+        saveComments();
+        openCarDetail(carId);
+      });
+
+      carModal.classList.add("active");
+    };
+
+    window.deleteCar = function(carId){
+      const car = cars.find(c => c.id === carId);
+      if(!car) return;
+
+      const ok = confirm(`¿Eliminar "${car.title}" del catálogo?`);
+      if(!ok) return;
+
+      cars = cars.filter(c => c.id !== carId);
+      delete comments[carId];
+      saveCars();
+      saveComments();
+      refreshUI();
+    };
+
+    closeModal.addEventListener("click", () => carModal.classList.remove("active"));
+    carModal.addEventListener("click", (e) => {
+      if(e.target === carModal) carModal.classList.remove("active");
+    });
+
+    carForm.addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const title = document.getElementById("title").value.trim();
+      const brand = document.getElementById("brand").value.trim();
+      const year = Number(document.getElementById("year").value);
+      const km = Number(document.getElementById("km").value);
+      const price = Number(document.getElementById("price").value);
+      const image = document.getElementById("image").value.trim();
+      const description = document.getElementById("description").value.trim();
+      const details = document.getElementById("details").value
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean);
+      const tags = document.getElementById("tags").value
+        .split(",")
+        .map(s => s.trim().toLowerCase())
+        .filter(Boolean);
+
+      const newCar = {
+        id: crypto.randomUUID(),
+        title,
+        brand,
+        year,
+        km,
+        price,
+        image: image || fallbackImage(title),
+        description,
+        details,
+        tags
+      };
+
+      cars.unshift(newCar);
+      saveCars();
+      carForm.reset();
+      refreshUI();
+      window.location.hash = "#catalogo";
+    });
+
+    document.getElementById("resetDemo").addEventListener("click", function(){
+      const ok = confirm("¿Restaurar el catálogo demo? Esto reemplazará el inventario actual.");
+      if(!ok) return;
+
+      cars = [...demoCars];
+      comments = {};
+      saveCars();
+      saveComments();
+      refreshUI();
+    });
+
+    document.getElementById("clearAll").addEventListener("click", function(){
+      const ok = confirm("¿Borrar TODO el catálogo y los comentarios? Sí, TODO.");
+      if(!ok) return;
+
+      cars = [];
+      comments = {};
+      saveCars();
+      saveComments();
+      refreshUI();
+    });
+
+    [searchInput, minPrice, maxPrice, tagFilter, sortBy].forEach(el => {
+      el.addEventListener("input", renderCatalog);
+      el.addEventListener("change", renderCatalog);
+    });
+
+    function refreshUI(){
+      updateStats();
+      populateTagFilter();
+      renderCatalog();
+    }
+
+    refreshUI();
+  </script>
+</body>
+</html>
